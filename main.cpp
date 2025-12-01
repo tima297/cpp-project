@@ -1,37 +1,27 @@
 #include <iostream>
 #include <vector>
-#include <limits>
-#include <stdexcept>
 
-using namespace std;
-
-// Метод для нахождения максимума в векторе
-int findMax(const vector<int>& numbers) {
-    if (numbers.empty()) {
-        throw invalid_argument("Вектор не может быть пустым");
-    }
-    
-    int max = numbers[0];
-    for (size_t i = 1; i < numbers.size(); i++) {
-        if (numbers[i] > max) {
-            max = numbers[i];
+int findMax(const std::vector<int>& list) {
+    int max = list[0];
+    for (int i = 1; i < list.size(); i++) {
+        if (list[i] > max) {
+            max = list[i];
         }
     }
     return max;
 }
 
 int main() {
-    // Тестовые данные
-    vector<int> numbers = {10, 5, 20, 15, 8};
+    int n;
+    std::cout << "Enter number of elements: ";
+    std::cin >> n;
     
-    try {
-        int maxValue = findMax(numbers);
-        cout << "Максимальное значение: " << maxValue << endl;
-    }
-    catch (const exception& e) {
-        cerr << "Ошибка: " << e.what() << endl;
-        return 1;
+    std::vector<int> numbers(n);
+    std::cout << "Enter elements: ";
+    for (int i = 0; i < n; i++) {
+        std::cin >> numbers[i];
     }
     
+    std::cout << "Maximum: " << findMax(numbers) << std::endl;
     return 0;
 }
